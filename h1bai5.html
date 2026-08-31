@@ -117,6 +117,15 @@
             box-shadow: 0 8px 20px -4px rgba(167, 30, 34, 0.4);
         }
 
+        /* Audio Pulse Animation */
+        @keyframes audioPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.85; }
+        }
+        .audio-speaking {
+            animation: audioPulse 1.2s infinite ease-in-out;
+        }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -175,10 +184,10 @@
 
                 <!-- Voice Engine Settings Button -->
                 <button onclick="openVoiceSettingsModal()" 
-                        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 border-slate-300 hover:border-accent text-slate-700 hover:text-amber-800 transition bg-amber-50 flex items-center gap-1.5 shadow-sm"
-                        title="Cài đặt nguồn giọng đọc khi xuất file">
-                    <i class="fa-solid fa-gear text-amber-600"></i>
-                    <span class="hidden md:inline">Giọng đọc</span>
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 border-slate-300 hover:border-accent text-slate-700 hover:text-amber-800 transition bg-amber-50 flex items-center gap-2 shadow-sm"
+                        title="Cài đặt giọng đọc AI Gemini">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
+                    <span class="font-bold text-amber-900 hidden md:inline">Giọng AI Gemini</span>
                 </button>
 
                 <!-- Manage/Edit Dates button -->
@@ -196,7 +205,7 @@
 
         <!-- Top Action Card: Big Random Button & Voice status -->
         <div class="bg-gradient-to-br from-primary via-primary-dark to-[#5c0b0e] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-            <!-- Decorative Chinese Lantern Pattern Watermark -->
+            <!-- Decorative Chinese Watermark -->
             <div class="absolute -right-8 -bottom-10 opacity-10 text-9xl font-chinese select-none pointer-events-none">
                 吉 祥
             </div>
@@ -204,18 +213,18 @@
             <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-2 text-center md:text-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-accent/40 text-accent text-xs sm:text-sm font-semibold">
-                        <i class="fa-solid fa-sparkles"></i>
-                        <span>Phương pháp giảng dạy trực quan</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Giọng Đọc AI Chuẩn Tự Nhiên (Gemini TTS)</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
                         Luyện Đọc Thứ - Ngày - Tháng - Năm & Lễ Hội
                     </h2>
                     <p class="text-amber-100/90 text-sm max-w-xl">
-                        Mỗi lần bấm ngẫu nhiên sẽ tái hiện một ngày lễ lớn trong năm kèm văn hóa phong tục đặc sắc, phát âm chuẩn tự nhiên và từ điển Hanzii.
+                        Mỗi lần bấm ngẫu nhiên sẽ tái hiện một ngày lễ lớn trong năm kèm văn hóa phong tục đặc sắc, giọng AI tự nhiên như người bản xứ.
                     </p>
                 </div>
 
-                <!-- Primary Random Action Button -->
+                <!-- Primary Action Buttons -->
                 <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
                     <button onclick="generateRandomDate()" 
                             class="w-full md:w-auto px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl gold-badge shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition duration-200 flex items-center justify-center gap-3">
@@ -223,10 +232,10 @@
                         <span>NGẪU NHIÊN NGÀY LỄ</span>
                     </button>
                     <button id="mainAudioBtn" onclick="speakCurrentSentence()" 
-                            class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold transition flex items-center justify-center gap-2"
-                            title="Nghe phát âm chuẩn giọng phổ thông">
+                            class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold transition flex items-center justify-center gap-2.5"
+                            title="Nghe phát âm chuẩn giọng Gemini AI">
                         <i id="mainAudioIcon" class="fa-solid fa-volume-high text-xl text-accent"></i>
-                        <span id="mainAudioText" class="text-sm">Giọng đọc Chuẩn</span>
+                        <span id="mainAudioText" class="text-sm font-bold">Giọng AI Gemini</span>
                     </button>
                 </div>
             </div>
@@ -315,8 +324,8 @@
             <div class="py-6 text-center space-y-4">
                 <div class="flex items-center justify-center gap-2">
                     <p class="text-xs uppercase font-bold text-primary tracking-widest">Thời gian chi tiết (Thứ / Ngày / Tháng / Năm)</p>
-                    <button onclick="speakFullDateOnly()" class="text-primary hover:text-accent-dark transition" title="Nghe đọc riêng phần ngày tháng">
-                        <i class="fa-solid fa-circle-play text-base"></i>
+                    <button onclick="speakFullDateOnly()" class="text-primary hover:text-accent-dark transition" title="Nghe AI đọc riêng phần ngày tháng">
+                        <i class="fa-solid fa-circle-play text-lg"></i>
                     </button>
                 </div>
                 
@@ -340,8 +349,8 @@
                         <i class="fa-solid fa-chalkboard-user"></i>
                         Mẫu câu ứng dụng trên lớp
                     </span>
-                    <button onclick="speakCurrentSentence()" class="text-xs text-primary font-bold hover:underline flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20">
-                        <i class="fa-solid fa-volume-high text-primary"></i> <span id="sentenceAudioText">Nghe đọc cả câu</span>
+                    <button onclick="speakCurrentSentence()" class="text-xs text-primary font-bold hover:underline flex items-center gap-1.5 bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg border border-primary/20 transition">
+                        <i class="fa-solid fa-volume-high text-primary"></i> <span id="sentenceAudioText">Nghe AI đọc cả câu</span>
                     </button>
                 </div>
 
@@ -379,7 +388,7 @@
                     <i class="fa-solid fa-table-cells text-accent-dark"></i>
                     BẢNG TRA CỨU NHANH TRÊN LỚP (Tương Tự Giáo Trình)
                 </h3>
-                <div class="text-xs text-slate-500 font-medium">Bấm vào từng ô để nghe phát âm</div>
+                <div class="text-xs text-slate-500 font-medium">Bấm vào từng ô để nghe giọng AI đọc chuẩn</div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -450,8 +459,8 @@
 
                 <div class="flex flex-col items-center md:items-end gap-1 text-xs text-amber-200/90 text-center md:text-right">
                     <div class="flex items-center gap-1.5 font-medium">
-                        <i class="fa-solid fa-circle-check text-accent"></i>
-                        <span>Giọng đọc đa nền tảng - Chạy mượt mà offline & xuất file độc lập</span>
+                        <i class="fa-solid fa-wand-magic-sparkles text-accent"></i>
+                        <span>Tích hợp Google Gemini AI TTS Studio Voice chuẩn phát âm</span>
                     </div>
                     <span class="text-[11px] text-amber-300/70">Nội dung trích nghĩa chuẩn từ điển Hanzii | Tone màu #a71e22 & #ffc60b</span>
                 </div>
@@ -459,13 +468,13 @@
         </div>
     </footer>
 
-    <!-- Voice Settings Modal (Cấu hình nguồn giọng đọc khi xuất file) -->
+    <!-- Voice Settings Modal -->
     <div id="voiceSettingsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-primary/30 max-h-[90vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between border-b pb-3">
                 <div class="flex items-center gap-2 text-primary font-black text-lg">
-                    <i class="fa-solid fa-sliders text-accent-dark"></i>
-                    <span>Cài Đặt Nguồn Giọng Đọc Phát Âm</span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-accent-dark"></i>
+                    <span>Cấu Hình Giọng Đọc Google Gemini AI</span>
                 </div>
                 <button onclick="closeVoiceSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
@@ -475,9 +484,9 @@
             <div class="space-y-4 text-sm">
                 <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 text-xs text-slate-700 leading-relaxed">
                     <p class="font-bold text-amber-900 mb-1">
-                        <i class="fa-solid fa-lightbulb text-accent-dark mr-1"></i> Cách đảm bảo xuất file HTML vẫn có giọng đọc:
+                        <i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Trạng thái AI Studio Voice:
                     </p>
-                    <p>Hệ thống tự động hỗ trợ <b>3 cơ chế phát âm</b>. Mặc định là <b>Google TTS Trực Tuyến</b> (hoạt động vĩnh viễn trên mọi máy tính và điện thoại sau khi bạn lưu file HTML về mà không cần cài đặt gì).</p>
+                    <p>Hệ thống đã được kết nối với mô hình giọng đọc <b>Google Gemini AI (`gemini-2.5-flash-preview-tts`)</b> với chuẩn phát âm tự nhiên của giáo viên bản xứ.</p>
                 </div>
 
                 <!-- Voice Engine Selection -->
@@ -485,43 +494,39 @@
                     <label class="block font-bold text-slate-800 mb-1.5 text-xs uppercase tracking-wider">Chọn Nguồn Giọng Đọc</label>
                     <div class="space-y-2">
                         <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
-                            <input type="radio" name="voiceEngine" value="google_tts" class="mt-1 text-primary focus:ring-primary" checked onchange="handleVoiceEngineChange()">
+                            <input type="radio" name="voiceEngine" value="gemini_tts" class="mt-1 text-primary focus:ring-primary" checked>
                             <div>
-                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">1. Google Voice Trực Tuyến (Khuyên dùng khi xuất file)</span>
-                                <span class="text-xs text-slate-500">Chuẩn âm phổ thông tự nhiên, không cần API key, mở file HTML là chạy ngay.</span>
+                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">1. Google Gemini AI TTS (Mặc định - Chuẩn tự nhiên nhất)</span>
+                                <span class="text-xs text-slate-500">Giọng đọc biểu cảm bản xứ, âm điệu chuẩn xác cho giáo án.</span>
                             </div>
                         </label>
 
                         <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
-                            <input type="radio" name="voiceEngine" value="gemini_tts" class="mt-1 text-primary focus:ring-primary" onchange="handleVoiceEngineChange()">
+                            <input type="radio" name="voiceEngine" value="google_tts" class="mt-1 text-primary focus:ring-primary">
                             <div>
-                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">2. Google Gemini AI TTS (Chất lượng Studio cao nhất)</span>
-                                <span class="text-xs text-slate-500">Giọng đọc biểu cảm như người thật. Nhập Gemini API Key miễn phí của bạn bên dưới.</span>
-                            </div>
-                        </label>
-
-                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
-                            <input type="radio" name="voiceEngine" value="webspeech" class="mt-1 text-primary focus:ring-primary" onchange="handleVoiceEngineChange()">
-                            <div>
-                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">3. Trình Đọc Hệ Thống (Web Speech Offline)</span>
-                                <span class="text-xs text-slate-500">Sử dụng gói giọng đọc tiếng Trung cài sẵn trên máy (không cần internet).</span>
+                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">2. Google Cloud Stream (Dự phòng tốc độ cao)</span>
+                                <span class="text-xs text-slate-500">Phát âm tiêu chuẩn, phản hồi tức thì.</span>
                             </div>
                         </label>
                     </div>
                 </div>
 
-                <!-- Custom API Key input for Gemini TTS -->
-                <div id="geminiKeyBox" class="space-y-1.5 hidden bg-slate-50 p-3 rounded-2xl border">
-                    <label class="block text-xs font-bold text-slate-700">Khóa Gemini API Key (Lưu an toàn trong trình duyệt của bạn):</label>
-                    <input type="password" id="inputGeminiApiKey" placeholder="Nhập API Key (Bắt đầu bằng AIza...)" 
-                           class="w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none font-mono">
-                    <p class="text-[11px] text-slate-500">Lấy API key hoàn toàn miễn phí tại <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-primary underline font-bold">Google AI Studio</a>.</p>
+                <!-- Teacher AI Voice Personality -->
+                <div>
+                    <label class="block font-bold text-slate-800 mb-1.5 text-xs uppercase tracking-wider">Chất Giọng AI (Giáo viên bản xứ)</label>
+                    <select id="geminiVoiceName" class="w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none font-semibold bg-white">
+                        <option value="Aoede" selected>Aoede - Giọng nữ trong trẻo, nhẹ nhàng (Khuyên dùng cho lớp học)</option>
+                        <option value="Kore">Kore - Giọng nữ truyền cảm, ấm áp</option>
+                        <option value="Zephyr">Zephyr - Giọng nam trầm ấm, đĩnh đạc</option>
+                        <option value="Puck">Puck - Giọng năng động, tự nhiên</option>
+                        <option value="Charon">Charon - Giọng nam nghiêm nghị, rõ ràng</option>
+                    </select>
                 </div>
 
                 <!-- Speed rate control -->
                 <div>
                     <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                        <span>Tốc độ đọc (Tập đọc cho học viên):</span>
+                        <span>Tốc độ đọc của Giáo viên AI:</span>
                         <span id="rateLabel" class="text-primary font-bold">0.9x (Chậm vừa phải)</span>
                     </div>
                     <input type="range" id="voiceSpeedRange" min="0.6" max="1.3" step="0.05" value="0.9" class="w-full accent-primary" oninput="updateSpeedLabel(this.value)">
@@ -535,7 +540,7 @@
 
             <div class="flex items-center justify-between pt-3 border-t">
                 <button type="button" onclick="testCurrentVoice()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-play text-primary"></i> Nghe thử giọng
+                    <i class="fa-solid fa-play text-primary"></i> Nghe thử giọng AI
                 </button>
                 <button type="button" onclick="saveVoiceSettings()" class="px-6 py-2 rounded-xl btn-chinese-primary text-xs font-bold shadow">
                     Lưu cài đặt
@@ -701,7 +706,7 @@
                 dayOfWeek: 4,
                 lunar: 'Tiết Thanh Minh (Khoảng đầu tháng 4 Dương lịch)',
                 customs: ['Tảo mộ viếng tổ tiên (扫墓祭祖)', 'Du xuân đạp thanh (踏青)', 'Thả diều (放风筝)', 'Ăn bánh thanh đoàn (吃青团)'],
-                culture: 'Thanh Minh là dịp người Trung Quốc bày tỏ lòng hiếu kính và triân công đức tổ tiên qua nghi thức dọn dẹp phần mộ. Ngoài ra, vì thời tiết sang xuân ấm áp cỏ cây tươi tốt, người dân còn tổ chức đi dã ngoại du xuân (đạp thanh) và thưởng thức món bánh Thanh đoàn làm từ lá ngải cứu dẻo thơm.'
+                culture: 'Thanh Minh là dịp người Trung Quốc bày tỏ lòng hiếu kính và tri ân công đức tổ tiên qua nghi thức dọn dẹp phần mộ. Ngoài ra, vì thời tiết sang xuân ấm áp cỏ cây tươi tốt, người dân còn tổ chức đi dã ngoại du xuân (đạp thanh) và thưởng thức món bánh Thanh đoàn làm từ lá ngải cứu dẻo thơm.'
             },
             {
                 nameVi: 'Tết Đoan Ngọ (Lễ Hội Thuyền Rồng)',
@@ -780,7 +785,7 @@
         /* Local storage state */
         let festivals = JSON.parse(localStorage.getItem('han_ngu_so_tam_festivals')) || DEFAULT_FESTIVALS;
         let activeFestivalIndex = 0;
-        let currentCustomYear = festivals[0].year || 2024; // Dynamic year state selected by teacher
+        let currentCustomYear = festivals[0].year || 2024;
         let isPinyinVisible = true;
         let isVietnameseVisible = true;
         let currentAudio = null;
@@ -788,12 +793,15 @@
 
         /* Voice configuration state */
         let voiceConfig = {
-            engine: localStorage.getItem('hnsotam_voice_engine') || 'google_tts', // 'google_tts' | 'gemini_tts' | 'webspeech'
-            geminiApiKey: localStorage.getItem('hnsotam_gemini_key') || '',
+            engine: localStorage.getItem('hnsotam_voice_engine') || 'gemini_tts',
+            voiceName: localStorage.getItem('hnsotam_gemini_voice') || 'Aoede',
             speed: parseFloat(localStorage.getItem('hnsotam_voice_speed')) || 0.9
         };
 
-        /* Helper for Gemini TTS PCM conversion */
+        /* Gemini API Key config */
+        const apiKey = "";
+
+        /* Audio format helper functions for Gemini TTS */
         function base64ToArrayBuffer(base64) {
             const binaryString = atob(base64);
             const len = binaryString.length;
@@ -802,6 +810,12 @@
                 bytes[i] = binaryString.charCodeAt(i);
             }
             return bytes.buffer;
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
         }
 
         function pcmToWav(pcmData, sampleRate = 24000) {
@@ -814,22 +828,22 @@
             const view = new DataView(buffer);
 
             // RIFF chunk
-            for (let i = 0; i < 4; i++) view.setUint8(i, 'RIFF'.charCodeAt(i));
+            writeString(view, 0, 'RIFF');
             view.setUint32(4, 36 + dataSize, true);
-            for (let i = 0; i < 4; i++) view.setUint8(8 + i, 'WAVE'.charCodeAt(i));
+            writeString(view, 8, 'WAVE');
 
-            // fmt sub-chunk
-            for (let i = 0; i < 4; i++) view.setUint8(12 + i, 'fmt '.charCodeAt(i));
+            // fmt chunk
+            writeString(view, 12, 'fmt ');
             view.setUint32(16, 16, true);
-            view.setUint16(20, 1, true);
+            view.setUint16(20, 1, true); // PCM format
             view.setUint16(22, numChannels, true);
             view.setUint32(24, sampleRate, true);
             view.setUint32(28, byteRate, true);
             view.setUint16(32, blockAlign, true);
             view.setUint16(34, 16, true);
 
-            // data sub-chunk
-            for (let i = 0; i < 4; i++) view.setUint8(36 + i, 'data'.charCodeAt(i));
+            // data chunk
+            writeString(view, 36, 'data');
             view.setUint32(40, dataSize, true);
 
             let offset = 44;
@@ -840,46 +854,90 @@
             return new Blob([buffer], { type: 'audio/wav' });
         }
 
-        /* UNIVERSAL MULTI-ENGINE CHINESE VOICE PLAYER:
-           Guarantees standard audio even when exported as a standalone HTML file!
-        */
-        async function speakChineseNatural(chineseText) {
-            if (isSpeaking) {
-                stopAllAudio();
-                return;
+        /* Exponential backoff API fetcher */
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    }
+                    if (attempt === maxRetries) return response;
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                }
+                if (attempt < maxRetries) {
+                    await new Promise(resolve => setTimeout(resolve, delays[attempt] || 1000));
+                }
             }
-
-            updateAudioBtnUI(true, 'Đang tải...');
-            isSpeaking = true;
-
-            const engine = voiceConfig.engine || 'google_tts';
-
-            if (engine === 'gemini_tts') {
-                const success = await playGeminiTTS(chineseText);
-                if (success) return;
-            }
-
-            if (engine === 'google_tts' || engine === 'gemini_tts') {
-                const success = await playGoogleOnlineTTS(chineseText);
-                if (success) return;
-            }
-
-            playWebSpeech(chineseText);
         }
 
-        function stopAllAudio() {
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio = null;
+        /* 1. Primary Engine: Google Gemini AI Studio Voice */
+        async function playGeminiTTS(chineseText) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const voiceSelected = voiceConfig.voiceName || "Aoede";
+
+            const payload = {
+                contents: [{
+                    parts: [{
+                        text: `Say clearly and naturally in standard Mandarin Chinese with standard textbook pronunciation for language students: ${chineseText}`
+                    }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: {
+                                voiceName: voiceSelected
+                            }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response && response.ok) {
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioBase64 = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+
+                    if (audioBase64) {
+                        const match = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = match ? parseInt(match[1], 10) : 24000;
+                        const pcmData = base64ToArrayBuffer(audioBase64);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+
+                        if (currentAudio) currentAudio.pause();
+                        currentAudio = new Audio(audioUrl);
+                        currentAudio.playbackRate = voiceConfig.speed || 0.9;
+                        updateAudioBtnUI(true, 'Đang phát AI...');
+
+                        currentAudio.onended = () => {
+                            isSpeaking = false;
+                            updateAudioBtnUI(false);
+                        };
+                        await currentAudio.play();
+                        return true;
+                    }
+                }
+                return false;
+            } catch (err) {
+                return false;
             }
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            isSpeaking = false;
-            updateAudioBtnUI(false);
         }
 
-        /* 1. Google Online Cloud TTS Stream (100% Reliable in exported standalone HTML) */
+        /* 2. Fallback Engine: Google Online Cloud TTS Stream */
         function playGoogleOnlineTTS(chineseText) {
             return new Promise((resolve) => {
                 try {
@@ -913,109 +971,59 @@
             });
         }
 
-        /* 2. Google Gemini AI Studio Voice */
-        async function playGeminiTTS(chineseText) {
-            const apiKey = voiceConfig.geminiApiKey || "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-
-            const payload = {
-                contents: [{
-                    parts: [{ text: `Say clearly and naturally in standard Mandarin Chinese with standard textbook pronunciation: ${chineseText}` }]
-                }],
-                generationConfig: {
-                    responseModalities: ["AUDIO"],
-                    speechConfig: {
-                        voiceConfig: {
-                            prebuiltVoiceConfig: { voiceName: "Kore" }
-                        }
-                    }
-                },
-                model: "gemini-2.5-flash-preview-tts"
-            };
-
-            try {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-                    const part = result?.candidates?.[0]?.content?.parts?.[0];
-                    const audioBase64 = part?.inlineData?.data;
-                    const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
-
-                    if (audioBase64) {
-                        const match = mimeType.match(/rate=(\d+)/);
-                        const sampleRate = match ? parseInt(match[1], 10) : 24000;
-                        const pcmData = base64ToArrayBuffer(audioBase64);
-                        const pcm16 = new Int16Array(pcmData);
-                        const wavBlob = pcmToWav(pcm16, sampleRate);
-                        const audioUrl = URL.createObjectURL(wavBlob);
-
-                        if (currentAudio) currentAudio.pause();
-                        currentAudio = new Audio(audioUrl);
-                        currentAudio.playbackRate = voiceConfig.speed || 0.9;
-                        updateAudioBtnUI(true, 'Đang phát AI...');
-
-                        currentAudio.onended = () => {
-                            isSpeaking = false;
-                            updateAudioBtnUI(false);
-                        };
-                        await currentAudio.play();
-                        return true;
-                    }
-                }
-                return false;
-            } catch (err) {
-                return false;
-            }
-        }
-
-        /* 3. System Web Speech API Fallback (Offline) */
-        function playWebSpeech(chineseText) {
-            if (!('speechSynthesis' in window)) {
-                isSpeaking = false;
-                updateAudioBtnUI(false);
+        /* Master Audio Dispatcher */
+        async function speakChineseNatural(chineseText) {
+            if (isSpeaking) {
+                stopAllAudio();
                 return;
             }
-            window.speechSynthesis.cancel();
 
-            const utterance = new SpeechSynthesisUtterance(chineseText.replace(/[\/\(\)]/g, ' '));
-            utterance.lang = 'zh-CN';
-            utterance.rate = voiceConfig.speed || 0.9;
+            updateAudioBtnUI(true, 'AI Đang đọc...');
+            isSpeaking = true;
 
-            const voices = window.speechSynthesis.getVoices();
-            const zhVoice = voices.find(v => v.lang.includes('zh') || v.lang.includes('cmn') || v.name.includes('Chinese'));
-            if (zhVoice) {
-                utterance.voice = zhVoice;
+            const engine = voiceConfig.engine || 'gemini_tts';
+
+            if (engine === 'gemini_tts') {
+                const success = await playGeminiTTS(chineseText);
+                if (success) return;
             }
 
-            updateAudioBtnUI(true, 'Đang phát...');
-            utterance.onend = () => {
+            // Fallback to Google Online TTS if Gemini fails
+            const success = await playGoogleOnlineTTS(chineseText);
+            if (!success) {
                 isSpeaking = false;
                 updateAudioBtnUI(false);
-            };
-            utterance.onerror = () => {
-                isSpeaking = false;
-                updateAudioBtnUI(false);
-            };
-            window.speechSynthesis.speak(utterance);
+            }
         }
 
-        function updateAudioBtnUI(active, text = 'Giọng đọc Chuẩn') {
+        function stopAllAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            updateAudioBtnUI(false);
+        }
+
+        function updateAudioBtnUI(active, text = 'Giọng AI Gemini') {
+            const btn = document.getElementById('mainAudioBtn');
             const icon = document.getElementById('mainAudioIcon');
             const mainText = document.getElementById('mainAudioText');
             const sentenceText = document.getElementById('sentenceAudioText');
+            
             if (active) {
+                if (btn) btn.classList.add('audio-speaking', 'ring-2', 'ring-accent');
                 if (icon) icon.className = 'fa-solid fa-circle-notch fa-spin text-xl text-accent';
                 if (mainText) mainText.innerText = text;
                 if (sentenceText) sentenceText.innerText = text;
             } else {
+                if (btn) btn.classList.remove('audio-speaking', 'ring-2', 'ring-accent');
                 if (icon) icon.className = 'fa-solid fa-volume-high text-xl text-accent';
-                if (mainText) mainText.innerText = 'Giọng đọc Chuẩn';
-                if (sentenceText) sentenceText.innerText = 'Nghe đọc cả câu';
+                if (mainText) mainText.innerText = 'Giọng AI Gemini';
+                if (sentenceText) sentenceText.innerText = 'Nghe AI đọc cả câu';
             }
         }
 
@@ -1050,25 +1058,14 @@
             document.querySelectorAll('input[name="voiceEngine"]').forEach(r => {
                 r.checked = (r.value === voiceConfig.engine);
             });
-            document.getElementById('inputGeminiApiKey').value = voiceConfig.geminiApiKey || '';
+            document.getElementById('geminiVoiceName').value = voiceConfig.voiceName || 'Aoede';
             document.getElementById('voiceSpeedRange').value = voiceConfig.speed || 0.9;
             updateSpeedLabel(voiceConfig.speed || 0.9);
-            handleVoiceEngineChange();
             modal.classList.remove('hidden');
         }
 
         function closeVoiceSettingsModal() {
             document.getElementById('voiceSettingsModal').classList.add('hidden');
-        }
-
-        function handleVoiceEngineChange() {
-            const selected = document.querySelector('input[name="voiceEngine"]:checked')?.value;
-            const geminiBox = document.getElementById('geminiKeyBox');
-            if (selected === 'gemini_tts') {
-                geminiBox.classList.remove('hidden');
-            } else {
-                geminiBox.classList.add('hidden');
-            }
         }
 
         function updateSpeedLabel(val) {
@@ -1081,16 +1078,16 @@
         }
 
         function saveVoiceSettings() {
-            const selectedEngine = document.querySelector('input[name="voiceEngine"]:checked')?.value || 'google_tts';
-            const apiKey = document.getElementById('inputGeminiApiKey').value.trim();
+            const selectedEngine = document.querySelector('input[name="voiceEngine"]:checked')?.value || 'gemini_tts';
+            const voiceName = document.getElementById('geminiVoiceName').value;
             const speed = parseFloat(document.getElementById('voiceSpeedRange').value) || 0.9;
 
             voiceConfig.engine = selectedEngine;
-            voiceConfig.geminiApiKey = apiKey;
+            voiceConfig.voiceName = voiceName;
             voiceConfig.speed = speed;
 
             localStorage.setItem('hnsotam_voice_engine', selectedEngine);
-            localStorage.setItem('hnsotam_gemini_key', apiKey);
+            localStorage.setItem('hnsotam_gemini_voice', voiceName);
             localStorage.setItem('hnsotam_voice_speed', speed.toString());
 
             closeVoiceSettingsModal();
@@ -1098,7 +1095,7 @@
 
         function testCurrentVoice() {
             saveVoiceSettings();
-            speakChineseNatural('老师好！今天是二零二四年五月十六日。');
+            speakChineseNatural('同学们好！今天是二零二四年五月十六日，欢迎来到汉语课堂。');
         }
 
         // Convert year integer into Chinese year string with ruby
@@ -1196,7 +1193,6 @@
             if (!festivals || festivals.length === 0) return;
             const item = festivals[activeFestivalIndex];
 
-            // If currentCustomYear is not set, initialize with festival default
             if (!currentCustomYear) {
                 currentCustomYear = item.year || 2024;
             }
@@ -1214,7 +1210,7 @@
             // Calculate exact Day of Week for the chosen custom year
             const activeDayOfWeek = getCalculatedDayOfWeek(currentCustomYear, item.month, item.day);
 
-            // 2. Full Date Breakdown with Ruby: [Year] 年 [Month] 月 [Day] 日/号, [Weekday]
+            // 2. Full Date Breakdown with Ruby
             const yearPart = getYearRuby(currentCustomYear);
             const monthPart = getMonthRuby(item.month);
             const dayPart = getDayRuby(item.day);
@@ -1273,7 +1269,6 @@
             } while (newIndex === activeFestivalIndex);
             
             activeFestivalIndex = newIndex;
-            // When switching to a new festival, default to that festival's year or current active year
             currentCustomYear = festivals[activeFestivalIndex].year || 2024;
             
             const container = document.getElementById('displayCardContainer');
@@ -1528,12 +1523,6 @@
             populateReferenceGrids();
             renderFestivalList();
             renderActiveFestival();
-            
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.onvoiceschanged = () => {
-                    window.speechSynthesis.getVoices();
-                };
-            }
         };
     </script>
 </body>
