@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hán Ngữ Sơ Tâm - Luyện Tập Thời Gian & Ngày Lễ Trung Quốc</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#a71e22',
+                        'primary-dark': '#831417',
+                        'primary-light': '#fdf2f2',
+                        accent: '#ffc60b',
+                        'accent-dark': '#d9a300',
+                        'accent-light': '#fff9e6',
+                        chinesebg: '#faf6f0'
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        chinese: ['"Noto Serif SC"', '"KaiTi"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf6f0;
+            background-image: radial-gradient(#a71e2212 1px, transparent 1px), radial-gradient(#ffc60b18 1px, #faf6f0 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        /* Chinese Ruby Pinyin styling */
+        ruby {
+            ruby-position: over;
+            ruby-align: center;
+            display: inline-flex;
+            flex-direction: column-reverse;
+            vertical-align: bottom;
+            align-items: center;
+            margin: 0 2px;
+        }
+
+        rt {
+            display: block;
+            font-size: 0.46em;
+            line-height: 1.1;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 600;
+            color: #831417;
+            user-select: none;
+            letter-spacing: 0.02em;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .hide-pinyin rt {
+            visibility: hidden;
+            opacity: 0;
+            height: 0;
+            margin: 0;
+            transform: translateY(4px);
+        }
+
+        .hide-vietnamese .vietnamese-trans {
+            display: none !important;
+        }
+
+        /* Classroom flashcard card border & decoration */
+        .chinese-border {
+            border: 2px solid #a71e22;
+            position: relative;
+            background-color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(167, 30, 34, 0.1), 0 8px 10px -6px rgba(167, 30, 34, 0.05);
+        }
+
+        .chinese-border::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px dashed #ffc60b;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Gold gradient badge */
+        .gold-badge {
+            background: linear-gradient(135deg, #ffc60b 0%, #f6b300 100%);
+            color: #570e10;
+        }
+
+        /* Red gradient button */
+        .btn-chinese-primary {
+            background: linear-gradient(135deg, #a71e22 0%, #851216 100%);
+            color: #ffffff;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-chinese-primary:hover {
+            background: linear-gradient(135deg, #bd2328 0%, #9e171b 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(167, 30, 34, 0.4);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a71e2250;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a71e22;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between antialiased">
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-white/95 backdrop-blur border-b-2 border-primary/20 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Info -->
+            <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-primary shadow-md bg-white flex-shrink-0">
+                    <img id="brandLogo" 
+                         src="https://res.cloudinary.com/dvkx1wuml/image/upload/v1788160004/%E1%BA%A2NH_%C4%90%E1%BA%A0I_DI%E1%BB%86N-01_bjdntm.png" 
+                         alt="Logo Hán ngữ Sơ Tâm"
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/120x120/a71e22/ffc60b?text=S%C6%A1+T%C3%A2m'">
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black text-primary tracking-tight flex items-center gap-2">
+                        HÁN NGỮ SƠ TÂM
+                        <span class="text-xs px-2 py-0.5 rounded-full gold-badge font-bold uppercase tracking-wider hidden sm:inline-block">Giáo Án Tương Tác</span>
+                    </h1>
+                    <p class="text-xs font-medium text-slate-600">Luyện tập Thời gian & Ngày Lễ Văn Hóa Trung Hoa</p>
+                </div>
+            </div>
+
+            <!-- Global Control Switches -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <!-- Toggle Pinyin Button -->
+                <button id="togglePinyinBtn" onclick="togglePinyin()" 
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all flex items-center gap-2 bg-primary text-white border-primary shadow-sm"
+                        title="Bật/Tắt hiển thị phiên âm Pinyin">
+                    <i class="fa-solid fa-language text-accent"></i>
+                    <span>Phiên âm: <b id="pinyinStateText">BẬT</b></span>
+                </button>
+
+                <!-- Toggle Vietnamese Button -->
+                <button id="toggleViBtn" onclick="toggleVietnamese()" 
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all flex items-center gap-2 bg-accent text-primary-dark border-accent-dark shadow-sm"
+                        title="Bật/Tắt hiển thị dịch nghĩa tiếng Việt">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <span>Tiếng Việt: <b id="viStateText">BẬT</b></span>
+                </button>
+
+                <!-- Voice Engine Settings Button -->
+                <button onclick="openVoiceSettingsModal()" 
+                        class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 border-slate-300 hover:border-accent text-slate-700 hover:text-amber-800 transition bg-amber-50 flex items-center gap-1.5 shadow-sm"
+                        title="Cài đặt nguồn giọng đọc khi xuất file">
+                    <i class="fa-solid fa-gear text-amber-600"></i>
+                    <span class="hidden md:inline">Giọng đọc</span>
+                </button>
+
+                <!-- Manage/Edit Dates button -->
+                <button onclick="openEditorModal()" 
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 border-slate-300 hover:border-primary text-slate-700 hover:text-primary transition bg-white flex items-center gap-1.5 shadow-sm"
+                        title="Tùy chỉnh hoặc thêm mới ngày lễ">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="hidden md:inline">Chỉnh sửa</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full space-y-8">
+
+        <!-- Top Action Card: Big Random Button & Voice status -->
+        <div class="bg-gradient-to-br from-primary via-primary-dark to-[#5c0b0e] rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <!-- Decorative Chinese Lantern Pattern Watermark -->
+            <div class="absolute -right-8 -bottom-10 opacity-10 text-9xl font-chinese select-none pointer-events-none">
+                吉 祥
+            </div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-accent/40 text-accent text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Phương pháp giảng dạy trực quan</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                        Luyện Đọc Thứ - Ngày - Tháng - Năm & Lễ Hội
+                    </h2>
+                    <p class="text-amber-100/90 text-sm max-w-xl">
+                        Mỗi lần bấm ngẫu nhiên sẽ tái hiện một ngày lễ lớn trong năm kèm văn hóa phong tục đặc sắc, phát âm chuẩn tự nhiên và từ điển Hanzii.
+                    </p>
+                </div>
+
+                <!-- Primary Random Action Button -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                    <button onclick="generateRandomDate()" 
+                            class="w-full md:w-auto px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl gold-badge shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition duration-200 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-dice text-primary text-2xl"></i>
+                        <span>NGẪU NHIÊN NGÀY LỄ</span>
+                    </button>
+                    <button id="mainAudioBtn" onclick="speakCurrentSentence()" 
+                            class="w-full sm:w-auto px-5 py-4 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold transition flex items-center justify-center gap-2"
+                            title="Nghe phát âm chuẩn giọng phổ thông">
+                        <i id="mainAudioIcon" class="fa-solid fa-volume-high text-xl text-accent"></i>
+                        <span id="mainAudioText" class="text-sm">Giọng đọc Chuẩn</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Central Flashcard Showcase Area -->
+        <div id="displayCardContainer" class="chinese-border rounded-3xl p-6 sm:p-10 transition-all duration-300 space-y-6">
+            
+            <!-- Festival Tag & Quick Actions Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-primary/20">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span id="festivalBadge" class="gold-badge text-xs sm:text-sm font-black px-4 py-1.5 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <span id="festivalNameText">TẾT NGUYÊN ĐÁN (CHUNJIE)</span>
+                    </span>
+                    <span id="lunarInfo" class="text-xs sm:text-sm text-slate-500 font-medium bg-slate-100 px-3 py-1 rounded-full">
+                        Âm lịch: Mùng 1 Tháng Giêng
+                    </span>
+                </div>
+                
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] text-slate-500 italic bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                        <i class="fa-solid fa-book-bookmark text-primary mr-1"></i>Trích nghĩa & phiên âm chuẩn Hanzii
+                    </span>
+                    <button onclick="editCurrentActiveDate()" class="text-xs text-slate-600 hover:text-primary font-semibold flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-primary transition">
+                        <i class="fa-solid fa-pencil"></i> Sửa ngày này
+                    </button>
+                </div>
+            </div>
+
+            <!-- TEACHER YEAR CONTROLLER TOOLBAR -->
+            <div class="bg-amber-50/90 border border-accent/60 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <div class="w-8 h-8 rounded-xl bg-primary text-accent flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">
+                        <i class="fa-solid fa-calendar-week"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                            <span>Tùy chọn Năm Luyện Tập (年)</span>
+                            <span class="text-[10px] bg-accent/30 text-amber-900 px-1.5 py-0.2 rounded font-bold">Giáo viên chỉnh năm</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Đổi năm bất kỳ để học viên luyện đọc số năm & tự động cập nhật thứ</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Year Picker & Steppers -->
+                <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                    <!-- Quick Preset Years from Curriculum -->
+                    <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+                        <button onclick="changeCustomYear(1992)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition text-slate-700" title="Năm 1992 trong giáo trình">
+                            1992
+                        </button>
+                        <button onclick="changeCustomYear(2024)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition text-slate-700">
+                            2024
+                        </button>
+                        <button onclick="changeCustomYear(2025)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition text-slate-700">
+                            2025
+                        </button>
+                        <button onclick="changeCustomYear(2026)" class="px-2.5 py-1 text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition text-slate-700">
+                            2026
+                        </button>
+                    </div>
+
+                    <!-- Year Stepper Input -->
+                    <div class="flex items-center bg-white rounded-xl border-2 border-primary/30 shadow-sm overflow-hidden">
+                        <button onclick="stepYear(-1)" class="px-3 py-1.5 bg-slate-100 hover:bg-primary hover:text-white text-slate-700 font-bold transition text-xs" title="Giảm 1 năm">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <input type="number" id="liveYearInput" min="1900" max="2100" 
+                               class="w-20 text-center font-bold text-sm text-primary py-1 focus:outline-none focus:bg-amber-50"
+                               onchange="onYearInputChange(this.value)"
+                               onkeydown="if(event.key==='Enter') onYearInputChange(this.value)">
+                        <button onclick="stepYear(1)" class="px-3 py-1.5 bg-slate-100 hover:bg-primary hover:text-white text-slate-700 font-bold transition text-xs" title="Tăng 1 năm">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Reset to default festival year -->
+                    <button onclick="resetToFestivalDefaultYear()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 transition" title="Khôi phục năm mặc định của ngày lễ">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Body 1: Full Date & Day in textbook format -->
+            <div class="py-6 text-center space-y-4">
+                <div class="flex items-center justify-center gap-2">
+                    <p class="text-xs uppercase font-bold text-primary tracking-widest">Thời gian chi tiết (Thứ / Ngày / Tháng / Năm)</p>
+                    <button onclick="speakFullDateOnly()" class="text-primary hover:text-accent-dark transition" title="Nghe đọc riêng phần ngày tháng">
+                        <i class="fa-solid fa-circle-play text-base"></i>
+                    </button>
+                </div>
+                
+                <!-- Big Hanzi with aligned Pinyin (Ruby layout) -->
+                <div id="fullDateHanziRuby" class="text-2xl sm:text-4xl md:text-5xl font-chinese font-bold text-slate-900 leading-relaxed tracking-wide flex flex-wrap items-end justify-center gap-x-3 gap-y-6">
+                    <!-- Dynamic Content will be injected here -->
+                </div>
+
+                <!-- Vietnamese Translation under the line -->
+                <div class="vietnamese-trans mt-4">
+                    <p id="fullDateVietnamese" class="text-base sm:text-xl font-bold text-slate-700 bg-amber-50/80 inline-block px-6 py-2 rounded-xl border border-amber-200">
+                        Thứ Bảy, ngày 10 tháng 2 năm 2024
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card Body 2: Complete Classroom Example Sentence -->
+            <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        Mẫu câu ứng dụng trên lớp
+                    </span>
+                    <button onclick="speakCurrentSentence()" class="text-xs text-primary font-bold hover:underline flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20">
+                        <i class="fa-solid fa-volume-high text-primary"></i> <span id="sentenceAudioText">Nghe đọc cả câu</span>
+                    </button>
+                </div>
+
+                <div id="sentenceHanziRuby" class="text-xl sm:text-2xl md:text-3xl font-chinese font-medium text-slate-800 leading-loose flex flex-wrap items-end gap-x-2 gap-y-4">
+                    <!-- Dynamic sentence with ruby -->
+                </div>
+
+                <p id="sentenceVietnamese" class="vietnamese-trans mt-2 text-sm sm:text-base font-semibold text-slate-600">
+                    Hôm nay là ngày 10 tháng 2 năm 2024, mùng một Tết Nguyên Đán.
+                </p>
+            </div>
+
+            <!-- Card Body 3: Cultural Background & Customs -->
+            <div class="bg-gradient-to-r from-red-50 to-amber-50 rounded-2xl p-5 sm:p-7 border-l-4 border-primary shadow-sm">
+                <div class="flex items-center gap-2 text-primary font-bold text-sm sm:text-base mb-2">
+                    <i class="fa-solid fa-feather-pointed text-accent-dark"></i>
+                    <span>Ý Nghĩa Văn Hóa & Phong Tục Tập Quán:</span>
+                </div>
+                <h3 id="cultureTitle" class="text-lg font-bold text-slate-900 mb-2">
+                    Tết Nguyên Đán (春节 - Chūnjié)
+                </h3>
+                <div id="cultureContent" class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                    <!-- Cultural explanation injected dynamically -->
+                </div>
+                <div id="customsList" class="mt-3 flex flex-wrap gap-2 pt-2 border-t border-amber-200/60">
+                    <!-- Customs tags -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Interactive Grids from Image (12 Months & 7 Days) -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg sm:text-xl font-black text-primary flex items-center gap-2">
+                    <i class="fa-solid fa-table-cells text-accent-dark"></i>
+                    BẢNG TRA CỨU NHANH TRÊN LỚP (Tương Tự Giáo Trình)
+                </h3>
+                <div class="text-xs text-slate-500 font-medium">Bấm vào từng ô để nghe phát âm</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 12 Months Box -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-primary/20 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <span class="font-extrabold text-primary text-sm flex items-center gap-2">
+                            <i class="fa-regular fa-calendar"></i> 12 Tháng Trong Năm (12 个月)
+                        </span>
+                        <span class="text-xs text-slate-400">Số + 月 (yuè)</span>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5" id="monthsGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Days of the Week Box -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-primary/20 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <span class="font-extrabold text-primary text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-week"></i> 7 Ngày Trong Tuần (星期)
+                        </span>
+                        <span class="text-xs text-slate-400">星期 / 周 / 礼拜</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="weekdaysGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Full Festival Grid List -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-primary"></i>
+                        Danh Sách Các Ngày Lễ Lớn Của Trung Quốc
+                    </h3>
+                    <p class="text-xs text-slate-500">Giáo viên có thể click trực tiếp vào bất kì ngày lễ nào để mở bài giảng</p>
+                </div>
+                <button onclick="openEditorModal('new')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-primary-light text-primary hover:bg-primary hover:text-white border border-primary/30 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Thêm ngày lễ mới
+                </button>
+            </div>
+
+            <!-- Festival Cards Grid -->
+            <div id="festivalListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-amber-50 mt-12 border-t-4 border-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <img src="https://res.cloudinary.com/dvkx1wuml/image/upload/v1788160004/%E1%BA%A2NH_%C4%90%E1%BA%A0I_DI%E1%BB%86N-01_bjdntm.png" 
+                         alt="Logo Hán ngữ Sơ Tâm" 
+                         class="w-12 h-12 rounded-full border-2 border-accent bg-white p-0.5 object-cover hidden sm:block"
+                         onerror="this.src='https://placehold.co/120x120/a71e22/ffc60b?text=S%C6%A1+T%C3%A2m'">
+                    <div>
+                        <h4 class="font-extrabold text-base text-white">TRUNG TÂM TIẾNG TRUNG HÁN NGỮ SƠ TÂM</h4>
+                        <p class="text-xs text-amber-200/80">Bản quyền giảng dạy & thiết kế tương tác học thuật chuyên sâu</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-1 text-xs text-amber-200/90 text-center md:text-right">
+                    <div class="flex items-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-circle-check text-accent"></i>
+                        <span>Giọng đọc đa nền tảng - Chạy mượt mà offline & xuất file độc lập</span>
+                    </div>
+                    <span class="text-[11px] text-amber-300/70">Nội dung trích nghĩa chuẩn từ điển Hanzii | Tone màu #a71e22 & #ffc60b</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Settings Modal (Cấu hình nguồn giọng đọc khi xuất file) -->
+    <div id="voiceSettingsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-primary/30 max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <div class="flex items-center gap-2 text-primary font-black text-lg">
+                    <i class="fa-solid fa-sliders text-accent-dark"></i>
+                    <span>Cài Đặt Nguồn Giọng Đọc Phát Âm</span>
+                </div>
+                <button onclick="closeVoiceSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 text-xs text-slate-700 leading-relaxed">
+                    <p class="font-bold text-amber-900 mb-1">
+                        <i class="fa-solid fa-lightbulb text-accent-dark mr-1"></i> Cách đảm bảo xuất file HTML vẫn có giọng đọc:
+                    </p>
+                    <p>Hệ thống tự động hỗ trợ <b>3 cơ chế phát âm</b>. Mặc định là <b>Google TTS Trực Tuyến</b> (hoạt động vĩnh viễn trên mọi máy tính và điện thoại sau khi bạn lưu file HTML về mà không cần cài đặt gì).</p>
+                </div>
+
+                <!-- Voice Engine Selection -->
+                <div>
+                    <label class="block font-bold text-slate-800 mb-1.5 text-xs uppercase tracking-wider">Chọn Nguồn Giọng Đọc</label>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
+                            <input type="radio" name="voiceEngine" value="google_tts" class="mt-1 text-primary focus:ring-primary" checked onchange="handleVoiceEngineChange()">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">1. Google Voice Trực Tuyến (Khuyên dùng khi xuất file)</span>
+                                <span class="text-xs text-slate-500">Chuẩn âm phổ thông tự nhiên, không cần API key, mở file HTML là chạy ngay.</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
+                            <input type="radio" name="voiceEngine" value="gemini_tts" class="mt-1 text-primary focus:ring-primary" onchange="handleVoiceEngineChange()">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">2. Google Gemini AI TTS (Chất lượng Studio cao nhất)</span>
+                                <span class="text-xs text-slate-500">Giọng đọc biểu cảm như người thật. Nhập Gemini API Key miễn phí của bạn bên dưới.</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition bg-slate-50/70 has-[:checked]:border-primary has-[:checked]:bg-primary-light/50">
+                            <input type="radio" name="voiceEngine" value="webspeech" class="mt-1 text-primary focus:ring-primary" onchange="handleVoiceEngineChange()">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs sm:text-sm">3. Trình Đọc Hệ Thống (Web Speech Offline)</span>
+                                <span class="text-xs text-slate-500">Sử dụng gói giọng đọc tiếng Trung cài sẵn trên máy (không cần internet).</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Custom API Key input for Gemini TTS -->
+                <div id="geminiKeyBox" class="space-y-1.5 hidden bg-slate-50 p-3 rounded-2xl border">
+                    <label class="block text-xs font-bold text-slate-700">Khóa Gemini API Key (Lưu an toàn trong trình duyệt của bạn):</label>
+                    <input type="password" id="inputGeminiApiKey" placeholder="Nhập API Key (Bắt đầu bằng AIza...)" 
+                           class="w-full px-3 py-2 text-xs border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none font-mono">
+                    <p class="text-[11px] text-slate-500">Lấy API key hoàn toàn miễn phí tại <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-primary underline font-bold">Google AI Studio</a>.</p>
+                </div>
+
+                <!-- Speed rate control -->
+                <div>
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                        <span>Tốc độ đọc (Tập đọc cho học viên):</span>
+                        <span id="rateLabel" class="text-primary font-bold">0.9x (Chậm vừa phải)</span>
+                    </div>
+                    <input type="range" id="voiceSpeedRange" min="0.6" max="1.3" step="0.05" value="0.9" class="w-full accent-primary" oninput="updateSpeedLabel(this.value)">
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                        <span>0.6x (Rất chậm)</span>
+                        <span>0.9x (Tiêu chuẩn lớp)</span>
+                        <span>1.3x (Nhanh)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t">
+                <button type="button" onclick="testCurrentVoice()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-play text-primary"></i> Nghe thử giọng
+                </button>
+                <button type="button" onclick="saveVoiceSettings()" class="px-6 py-2 rounded-xl btn-chinese-primary text-xs font-bold shadow">
+                    Lưu cài đặt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Festival Editor Modal -->
+    <div id="editorModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-primary/30 max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between border-b pb-4">
+                <div class="flex items-center gap-2 text-primary font-bold text-lg">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span id="modalTitle">Chỉnh Sửa Thông Tin Ngày Lễ</span>
+                </div>
+                <button onclick="closeEditorModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="festivalForm" onsubmit="saveFestivalForm(event)" class="space-y-4">
+                <input type="hidden" id="editIndex" value="-1">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên ngày lễ (Tiếng Việt)</label>
+                        <input type="text" id="inputNameVi" required class="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none text-sm font-semibold" placeholder="Ví dụ: Tết Trung Thu">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tên ngày lễ (Chữ Hán & Pinyin)</label>
+                        <input type="text" id="inputNameZh" required class="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none text-sm font-chinese" placeholder="Ví dụ: 中秋节 (Zhōngqiūjié)">
+                    </div>
+                </div>
+
+                <!-- Date Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-2xl border">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Năm (年)</label>
+                        <input type="number" id="inputYear" required class="w-full px-2.5 py-1.5 border rounded-lg text-sm" value="2024">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tháng (月)</label>
+                        <input type="number" min="1" max="12" id="inputMonth" required class="w-full px-2.5 py-1.5 border rounded-lg text-sm" value="9">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Ngày (日/号)</label>
+                        <input type="number" min="1" max="31" id="inputDay" required class="w-full px-2.5 py-1.5 border rounded-lg text-sm" value="17">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Thứ (1-7, 7=CN)</label>
+                        <input type="number" min="1" max="7" id="inputDayOfWeek" required class="w-full px-2.5 py-1.5 border rounded-lg text-sm" value="2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Thông tin Âm lịch</label>
+                        <input type="text" id="inputLunar" class="w-full px-3 py-2 border rounded-xl text-sm" placeholder="Ví dụ: 15 tháng 8 Âm lịch">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Các phong tục (phân cách bằng dấu phẩy)</label>
+                        <input type="text" id="inputCustoms" class="w-full px-3 py-2 border rounded-xl text-sm" placeholder="Ăn bánh trung thu, Ngắm trăng, Rước đèn">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ý nghĩa & Nguồn gốc Văn hóa</label>
+                    <textarea id="inputCulture" rows="3" required class="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-primary focus:outline-none text-sm" placeholder="Giải thích chi tiết văn hóa, truyền thuyết, phong tục..."></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t">
+                    <button type="button" onclick="deleteCurrentEditingDate()" id="btnDeleteDate" class="px-4 py-2 rounded-xl text-red-600 hover:bg-red-50 text-xs font-bold transition">
+                        <i class="fa-solid fa-trash"></i> Xóa ngày này
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeEditorModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+                            Hủy
+                        </button>
+                        <button type="submit" class="px-6 py-2 rounded-xl btn-chinese-primary text-xs font-bold shadow">
+                            Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* Chinese Number Conversion and Pinyin Helpers */
+        const NUM_PINYIN = {
+            '0': { hz: '零', py: 'líng' },
+            '1': { hz: '一', py: 'yī' },
+            '2': { hz: '二', py: 'èr' },
+            '3': { hz: '三', py: 'sān' },
+            '4': { hz: '四', py: 'sì' },
+            '5': { hz: '五', py: 'wǔ' },
+            '6': { hz: '六', py: 'liù' },
+            '7': { hz: '七', py: 'qī' },
+            '8': { hz: '八', py: 'bā' },
+            '9': { hz: '九', py: 'jiǔ' },
+            '10': { hz: '十', py: 'shí' }
+        };
+
+        const MONTHS_DATA = [
+            { num: 1, zh: '一月', py: 'Yīyuè', vi: 'Tháng 1' },
+            { num: 2, zh: '二月', py: 'Èryuè', vi: 'Tháng 2' },
+            { num: 3, zh: '三月', py: 'Sānyuè', vi: 'Tháng 3' },
+            { num: 4, zh: '四月', py: 'Sìyuè', vi: 'Tháng 4' },
+            { num: 5, zh: '五月', py: 'Wǔyuè', vi: 'Tháng 5' },
+            { num: 6, zh: '六月', py: 'Liùyuè', vi: 'Tháng 6' },
+            { num: 7, zh: '七月', py: 'Qīyuè', vi: 'Tháng 7' },
+            { num: 8, zh: '八月', py: 'Bāyuè', vi: 'Tháng 8' },
+            { num: 9, zh: '九月', py: 'Jiǔyuè', vi: 'Tháng 9' },
+            { num: 10, zh: '十月', py: 'Shíyuè', vi: 'Tháng 10' },
+            { num: 11, zh: '十一月', py: 'Shíyīyuè', vi: 'Tháng 11' },
+            { num: 12, zh: '十二月', py: 'Shí\'èryuè', vi: 'Tháng 12' }
+        ];
+
+        const WEEKDAYS_DATA = [
+            { day: 1, zh: '星期一', py: 'Xīngqīyī', vi: 'Thứ Hai' },
+            { day: 2, zh: '星期二', py: 'Xīngqī\'èr', vi: 'Thứ Ba' },
+            { day: 3, zh: '星期三', py: 'Xīngqīsān', vi: 'Thứ Tư' },
+            { day: 4, zh: '星期四', py: 'Xīngqīsì', vi: 'Thứ Năm' },
+            { day: 5, zh: '星期五', py: 'Xīngqīwǔ', vi: 'Thứ Sáu' },
+            { day: 6, zh: '星期六', py: 'Xīngqīliù', vi: 'Thứ Bảy' },
+            { day: 7, zh: '星期日 / 星期天', py: 'Xīngqīrì / Xīngqītiān', vi: 'Chủ nhật' }
+        ];
+
+        /* Comprehensive default dataset of major Chinese Festivals & Holidays */
+        const DEFAULT_FESTIVALS = [
+            {
+                nameVi: 'Tết Nguyên Đán (Xuân Tiết)',
+                nameZh: '春节',
+                namePy: 'Chūnjié',
+                year: 2024,
+                month: 2,
+                day: 10,
+                dayOfWeek: 6, // Thứ Bảy
+                lunar: 'Mùng 1 Tháng Giêng (正月初一)',
+                customs: ['Dán câu đối đỏ (贴春联)', 'Ăn sủi cảo (吃饺子)', 'Mừng tuổi lì xì (发红包)', 'Chúc tết đoàn viên (拜年)'],
+                culture: 'Tết Nguyên Đán (春节) là ngày lễ truyền thống lớn nhất và thiêng liêng nhất của người Trung Quốc, đánh dấu khởi đầu của một năm mới theo âm lịch. Đây là dịp để các gia đình sum họp đầy đủ, quét dọn xua đuổi điềm xui của năm cũ và đón nhận phúc lành, bình an và thịnh vượng.'
+            },
+            {
+                nameVi: 'Tết Nguyên Tiêu (Lễ Hội Đèn Lồng)',
+                nameZh: '元宵节',
+                namePy: 'Yuánxiāojié',
+                year: 2024,
+                month: 2,
+                day: 24,
+                dayOfWeek: 6,
+                lunar: 'Rằm Tháng Giêng (正月十五)',
+                customs: ['Ăn bánh trôi (吃元宵/汤圆)', 'Ngắm hoa đăng (赏花灯)', 'Đoán câu đố đèn (猜灯谜)', 'Múa rồng múa lân (舞龙舞狮)'],
+                culture: 'Tết Nguyên Tiêu diễn ra vào đêm trăng tròn đầu tiên của năm mới, tượng trưng cho sự viên mãn và hòa hợp. Mọi người ra đường thưởng lãm hàng ngàn ngọn đèn hoa đăng lung linh, giải câu đố trên đèn lồng và cùng gia đình thưởng thức những viên bánh trôi nước ngọt ngào.'
+            },
+            {
+                nameVi: 'Tết Thanh Minh',
+                nameZh: '清明节',
+                namePy: 'Qīngmíngjié',
+                year: 2024,
+                month: 4,
+                day: 4,
+                dayOfWeek: 4,
+                lunar: 'Tiết Thanh Minh (Khoảng đầu tháng 4 Dương lịch)',
+                customs: ['Tảo mộ viếng tổ tiên (扫墓祭祖)', 'Du xuân đạp thanh (踏青)', 'Thả diều (放风筝)', 'Ăn bánh thanh đoàn (吃青团)'],
+                culture: 'Thanh Minh là dịp người Trung Quốc bày tỏ lòng hiếu kính và triân công đức tổ tiên qua nghi thức dọn dẹp phần mộ. Ngoài ra, vì thời tiết sang xuân ấm áp cỏ cây tươi tốt, người dân còn tổ chức đi dã ngoại du xuân (đạp thanh) và thưởng thức món bánh Thanh đoàn làm từ lá ngải cứu dẻo thơm.'
+            },
+            {
+                nameVi: 'Tết Đoan Ngọ (Lễ Hội Thuyền Rồng)',
+                nameZh: '端午节',
+                namePy: 'Duānwǔjié',
+                year: 2024,
+                month: 6,
+                day: 10,
+                dayOfWeek: 1,
+                lunar: 'Mùng 5 Tháng 5 Âm lịch (五月初五)',
+                customs: ['Đua thuyền rồng (赛龙舟)', 'Ăn bánh ú bá trạng (吃粽子)', 'Treo lá ngải xương bồ (挂艾草)', 'Đeo túi thơm thảo mộc (佩香囊)'],
+                culture: 'Tết Đoan Ngọ gắn liền với tưởng niệm nhà thơ yêu nước nổi tiếng Khuất Nguyên thời Chiến Quốc. Tiếng trống hào hùng trên sông trong các cuộc đua thuyền rồng cùng hương thơm của bánh tét lá tre (zòngzi) mang đậm nét đặc trưng tinh thần thượng võ và bản sắc dân gian Trung Hoa.'
+            },
+            {
+                nameVi: 'Lễ Thất Tịch (Valentine Phương Đông)',
+                nameZh: '七夕节',
+                namePy: 'Qīxījié',
+                year: 2024,
+                month: 8,
+                day: 10,
+                dayOfWeek: 6,
+                lunar: 'Mùng 7 Tháng 7 Âm lịch (七月初七)',
+                customs: ['Cầu khéo tay (乞巧)', 'Ngắm sao Ngưu Lang Chức Nữ (看牛郎织女星)', 'Ăn bánh Xảo Quả (吃巧果)', 'Cầu nguyện tình duyên (祈求姻缘)'],
+                culture: 'Lễ Thất Tịch bắt nguồn từ thiên tình sử xúc động giữa chàng Ngưu Lang và nàng Chức Nữ gặp nhau trên cầu Ô Thước. Đây là ngày lễ tôn vinh tình yêu lứa đôi chung thủy và ước nguyện về một cuộc sống gia đình ấm êm, hạnh phúc khéo léo.'
+            },
+            {
+                nameVi: 'Tết Trung Thu (Đoàn Viên)',
+                nameZh: '中秋节',
+                namePy: 'Zhōngqiūjié',
+                year: 2024,
+                month: 9,
+                day: 17,
+                dayOfWeek: 2,
+                lunar: 'Rằm Tháng 8 Âm lịch (八月十五)',
+                customs: ['Ngắm trăng rằm tròn (赏月)', 'Ăn bánh trung thu (吃月饼)', 'Uống trà hoa quế (饮桂花酒)', 'Gia đình đoàn tụ (家庭团聚)'],
+                culture: 'Mặt trăng tròn vằng vặc vào đêm rằm tháng 8 là biểu tượng tối cao cho sự "Đoàn viên" (团圆) của các thành viên gia đình. Người Trung Quốc dù ở phương xa cũng cố gắng trở về quây quần cắt bánh nướng chia sẻ ngọt bùi dưới ánh trăng thu thanh khiết.'
+            },
+            {
+                nameVi: 'Tết Trùng Cửu (Lễ Trọng Thọ / Người Cao Tuổi)',
+                nameZh: '重阳节',
+                namePy: 'Chóngyángjié',
+                year: 2024,
+                month: 10,
+                day: 11,
+                dayOfWeek: 5,
+                lunar: 'Mùng 9 Tháng 9 Âm lịch (九月初九)',
+                customs: ['Leo núi ngắm cảnh (登高)', 'Thưởng hoa cúc (赏菊)', 'Uống rượu hoa cúc (饮菊花酒)', 'Kính lão chúc thọ (敬老孝亲)'],
+                culture: 'Số 9 là số dương lớn nhất theo Kinh Dịch, hai số 9 trùng nhau tượng trưng cho sự trường cửu và cát tường. Ngày nay, Tết Trùng Cửu được chọn làm Ngày Người cao tuổi nhằm phát huy truyền thống kính trên nhường dưới, hiếu thuận và chúc thọ ông bà cha mẹ.'
+            },
+            {
+                nameVi: 'Quốc Khánh Trung Quốc (Tuần Lễ Vàng)',
+                nameZh: '国庆节',
+                namePy: 'Guóqìngjié',
+                year: 2024,
+                month: 10,
+                day: 1,
+                dayOfWeek: 2,
+                lunar: 'Ngày 1 Tháng 10 Dương lịch',
+                customs: ['Treo cờ đỏ sao vàng (挂国旗)', 'Xem lễ duyệt binh (看阅兵/升旗)', 'Đi du lịch Tuần lễ Vàng (黄金周旅游)', 'Xem pháo hoa chào mừng (赏烟花)'],
+                culture: 'Ngày Quốc khánh 1/10 kỷ niệm ngày thành lập nước CHND Trung Hoa tại Quảng trường Thiên An Môn năm 1949. Người dân được nghỉ lễ dài ngày gọi là "Tuần lễ Vàng", phố xá được trang hoàng rực rỡ cờ hoa và tổ chức nhiều hoạt động nghệ thuật hoành tráng.'
+            },
+            {
+                nameVi: 'Tết Lạp Bát (Chuẩn Bị Đón Tết)',
+                nameZh: '腊八节',
+                namePy: 'Làbājié',
+                year: 2025,
+                month: 1,
+                day: 7,
+                dayOfWeek: 2,
+                lunar: 'Mùng 8 Tháng Chạp (腊月初八)',
+                customs: ['Nấu cháo Lạp Bát 8 vị (喝腊八粥)', 'Ngâm tỏi Lạp Bát xanh biếc (泡腊八蒜)', 'Bắt đầu sắm sửa Tết (置办年货)'],
+                culture: 'Dân gian có câu: "过了腊八就是年" (Qua Lạp Bát là đã bước vào không khí Tết). Bát cháo thơm dẻo nấu từ các loại ngũ cốc, hạt sen, táo đỏ dâng cúng tổ tiên biểu đạt mong ước mùa màng bội thu, chuẩn bị cho ngày Tết cổ truyền sum vầy.'
+            }
+        ];
+
+        /* Local storage state */
+        let festivals = JSON.parse(localStorage.getItem('han_ngu_so_tam_festivals')) || DEFAULT_FESTIVALS;
+        let activeFestivalIndex = 0;
+        let currentCustomYear = festivals[0].year || 2024; // Dynamic year state selected by teacher
+        let isPinyinVisible = true;
+        let isVietnameseVisible = true;
+        let currentAudio = null;
+        let isSpeaking = false;
+
+        /* Voice configuration state */
+        let voiceConfig = {
+            engine: localStorage.getItem('hnsotam_voice_engine') || 'google_tts', // 'google_tts' | 'gemini_tts' | 'webspeech'
+            geminiApiKey: localStorage.getItem('hnsotam_gemini_key') || '',
+            speed: parseFloat(localStorage.getItem('hnsotam_voice_speed')) || 0.9
+        };
+
+        /* Helper for Gemini TTS PCM conversion */
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmData, sampleRate = 24000) {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcmData.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            // RIFF chunk
+            for (let i = 0; i < 4; i++) view.setUint8(i, 'RIFF'.charCodeAt(i));
+            view.setUint32(4, 36 + dataSize, true);
+            for (let i = 0; i < 4; i++) view.setUint8(8 + i, 'WAVE'.charCodeAt(i));
+
+            // fmt sub-chunk
+            for (let i = 0; i < 4; i++) view.setUint8(12 + i, 'fmt '.charCodeAt(i));
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+
+            // data sub-chunk
+            for (let i = 0; i < 4; i++) view.setUint8(36 + i, 'data'.charCodeAt(i));
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcmData.length; i++, offset += 2) {
+                view.setInt16(offset, pcmData[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        /* UNIVERSAL MULTI-ENGINE CHINESE VOICE PLAYER:
+           Guarantees standard audio even when exported as a standalone HTML file!
+        */
+        async function speakChineseNatural(chineseText) {
+            if (isSpeaking) {
+                stopAllAudio();
+                return;
+            }
+
+            updateAudioBtnUI(true, 'Đang tải...');
+            isSpeaking = true;
+
+            const engine = voiceConfig.engine || 'google_tts';
+
+            if (engine === 'gemini_tts') {
+                const success = await playGeminiTTS(chineseText);
+                if (success) return;
+            }
+
+            if (engine === 'google_tts' || engine === 'gemini_tts') {
+                const success = await playGoogleOnlineTTS(chineseText);
+                if (success) return;
+            }
+
+            playWebSpeech(chineseText);
+        }
+
+        function stopAllAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            updateAudioBtnUI(false);
+        }
+
+        /* 1. Google Online Cloud TTS Stream (100% Reliable in exported standalone HTML) */
+        function playGoogleOnlineTTS(chineseText) {
+            return new Promise((resolve) => {
+                try {
+                    const cleanText = chineseText.replace(/[\/\(\)]/g, ' ').trim();
+                    const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q=${encodeURIComponent(cleanText)}`;
+                    
+                    if (currentAudio) {
+                        currentAudio.pause();
+                    }
+                    currentAudio = new Audio(audioUrl);
+                    currentAudio.playbackRate = voiceConfig.speed || 0.9;
+
+                    updateAudioBtnUI(true, 'Đang phát...');
+                    
+                    currentAudio.onended = () => {
+                        isSpeaking = false;
+                        updateAudioBtnUI(false);
+                        resolve(true);
+                    };
+
+                    currentAudio.onerror = () => {
+                        resolve(false);
+                    };
+
+                    currentAudio.play().catch(() => {
+                        resolve(false);
+                    });
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        /* 2. Google Gemini AI Studio Voice */
+        async function playGeminiTTS(chineseText) {
+            const apiKey = voiceConfig.geminiApiKey || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Say clearly and naturally in standard Mandarin Chinese with standard textbook pronunciation: ${chineseText}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioBase64 = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+
+                    if (audioBase64) {
+                        const match = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = match ? parseInt(match[1], 10) : 24000;
+                        const pcmData = base64ToArrayBuffer(audioBase64);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+
+                        if (currentAudio) currentAudio.pause();
+                        currentAudio = new Audio(audioUrl);
+                        currentAudio.playbackRate = voiceConfig.speed || 0.9;
+                        updateAudioBtnUI(true, 'Đang phát AI...');
+
+                        currentAudio.onended = () => {
+                            isSpeaking = false;
+                            updateAudioBtnUI(false);
+                        };
+                        await currentAudio.play();
+                        return true;
+                    }
+                }
+                return false;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        /* 3. System Web Speech API Fallback (Offline) */
+        function playWebSpeech(chineseText) {
+            if (!('speechSynthesis' in window)) {
+                isSpeaking = false;
+                updateAudioBtnUI(false);
+                return;
+            }
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(chineseText.replace(/[\/\(\)]/g, ' '));
+            utterance.lang = 'zh-CN';
+            utterance.rate = voiceConfig.speed || 0.9;
+
+            const voices = window.speechSynthesis.getVoices();
+            const zhVoice = voices.find(v => v.lang.includes('zh') || v.lang.includes('cmn') || v.name.includes('Chinese'));
+            if (zhVoice) {
+                utterance.voice = zhVoice;
+            }
+
+            updateAudioBtnUI(true, 'Đang phát...');
+            utterance.onend = () => {
+                isSpeaking = false;
+                updateAudioBtnUI(false);
+            };
+            utterance.onerror = () => {
+                isSpeaking = false;
+                updateAudioBtnUI(false);
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function updateAudioBtnUI(active, text = 'Giọng đọc Chuẩn') {
+            const icon = document.getElementById('mainAudioIcon');
+            const mainText = document.getElementById('mainAudioText');
+            const sentenceText = document.getElementById('sentenceAudioText');
+            if (active) {
+                if (icon) icon.className = 'fa-solid fa-circle-notch fa-spin text-xl text-accent';
+                if (mainText) mainText.innerText = text;
+                if (sentenceText) sentenceText.innerText = text;
+            } else {
+                if (icon) icon.className = 'fa-solid fa-volume-high text-xl text-accent';
+                if (mainText) mainText.innerText = 'Giọng đọc Chuẩn';
+                if (sentenceText) sentenceText.innerText = 'Nghe đọc cả câu';
+            }
+        }
+
+        // Calculate actual day of week (1=T2, 6=T7, 7=CN) for any selected year and date
+        function getCalculatedDayOfWeek(year, month, day) {
+            const d = new Date(year, month - 1, day);
+            const jsDay = d.getDay(); // 0 = Sunday
+            return jsDay === 0 ? 7 : jsDay;
+        }
+
+        function speakCurrentSentence() {
+            const item = festivals[activeFestivalIndex];
+            const currentYear = currentCustomYear || item.year;
+            const dayOfWeekNum = getCalculatedDayOfWeek(currentYear, item.month, item.day);
+            const weekday = WEEKDAYS_DATA.find(w => w.day === dayOfWeekNum)?.zh || '星期一';
+            const text = `今天是 ${currentYear}年 ${item.month}月 ${item.day}号，${weekday}，是 ${item.nameZh}。`;
+            speakChineseNatural(text);
+        }
+
+        function speakFullDateOnly() {
+            const item = festivals[activeFestivalIndex];
+            const currentYear = currentCustomYear || item.year;
+            const dayOfWeekNum = getCalculatedDayOfWeek(currentYear, item.month, item.day);
+            const weekday = WEEKDAYS_DATA.find(w => w.day === dayOfWeekNum)?.zh || '星期一';
+            const text = `${currentYear}年 ${item.month}月 ${item.day}号，${weekday}。`;
+            speakChineseNatural(text);
+        }
+
+        /* Voice Settings Modal Controls */
+        function openVoiceSettingsModal() {
+            const modal = document.getElementById('voiceSettingsModal');
+            document.querySelectorAll('input[name="voiceEngine"]').forEach(r => {
+                r.checked = (r.value === voiceConfig.engine);
+            });
+            document.getElementById('inputGeminiApiKey').value = voiceConfig.geminiApiKey || '';
+            document.getElementById('voiceSpeedRange').value = voiceConfig.speed || 0.9;
+            updateSpeedLabel(voiceConfig.speed || 0.9);
+            handleVoiceEngineChange();
+            modal.classList.remove('hidden');
+        }
+
+        function closeVoiceSettingsModal() {
+            document.getElementById('voiceSettingsModal').classList.add('hidden');
+        }
+
+        function handleVoiceEngineChange() {
+            const selected = document.querySelector('input[name="voiceEngine"]:checked')?.value;
+            const geminiBox = document.getElementById('geminiKeyBox');
+            if (selected === 'gemini_tts') {
+                geminiBox.classList.remove('hidden');
+            } else {
+                geminiBox.classList.add('hidden');
+            }
+        }
+
+        function updateSpeedLabel(val) {
+            const num = parseFloat(val);
+            let desc = 'Tiêu chuẩn';
+            if (num <= 0.75) desc = 'Rất chậm rãi';
+            else if (num <= 0.95) desc = 'Chậm vừa phải';
+            else if (num >= 1.15) desc = 'Nhanh tự nhiên';
+            document.getElementById('rateLabel').innerText = `${num.toFixed(2)}x (${desc})`;
+        }
+
+        function saveVoiceSettings() {
+            const selectedEngine = document.querySelector('input[name="voiceEngine"]:checked')?.value || 'google_tts';
+            const apiKey = document.getElementById('inputGeminiApiKey').value.trim();
+            const speed = parseFloat(document.getElementById('voiceSpeedRange').value) || 0.9;
+
+            voiceConfig.engine = selectedEngine;
+            voiceConfig.geminiApiKey = apiKey;
+            voiceConfig.speed = speed;
+
+            localStorage.setItem('hnsotam_voice_engine', selectedEngine);
+            localStorage.setItem('hnsotam_gemini_key', apiKey);
+            localStorage.setItem('hnsotam_voice_speed', speed.toString());
+
+            closeVoiceSettingsModal();
+        }
+
+        function testCurrentVoice() {
+            saveVoiceSettings();
+            speakChineseNatural('老师好！今天是二零二四年五月十六日。');
+        }
+
+        // Convert year integer into Chinese year string with ruby
+        function getYearRuby(year) {
+            const digits = year.toString().split('');
+            let pinyinStr = '';
+            digits.forEach(d => {
+                const info = NUM_PINYIN[d] || { py: d };
+                pinyinStr += info.py + ' ';
+            });
+            return `<ruby class="inline-block cursor-pointer" onclick="focusYearInput()" title="Bấm để đổi năm"><span class="tracking-widest underline decoration-dashed decoration-accent hover:text-primary transition">${year}</span><rt>${pinyinStr.trim()}</rt></ruby> <ruby>年<rt>nián</rt></ruby>`;
+        }
+
+        // Convert month integer into Chinese month with ruby
+        function getMonthRuby(month) {
+            let pinyinNum = '';
+            if (month <= 10) {
+                pinyinNum = NUM_PINYIN[month].py;
+            } else if (month === 11) {
+                pinyinNum = 'shíyī';
+            } else if (month === 12) {
+                pinyinNum = 'shí\'èr';
+            }
+            return `<ruby><span class="mx-1">${month}</span><rt>${pinyinNum}</rt></ruby> <ruby>月<rt>yuè</rt></ruby>`;
+        }
+
+        // Convert day integer into Chinese day with ruby (日 / 号)
+        function getDayRuby(day) {
+            let pinyinDay = '';
+            if (day <= 10) {
+                pinyinDay = NUM_PINYIN[day].py;
+            } else if (day < 20) {
+                pinyinDay = 'shí' + (day % 10 !== 0 ? NUM_PINYIN[day % 10].py : '');
+            } else if (day === 20) {
+                pinyinDay = 'èrshí';
+            } else if (day < 30) {
+                pinyinDay = 'èrshí' + NUM_PINYIN[day % 10].py;
+            } else if (day === 30) {
+                pinyinDay = 'sānshí';
+            } else {
+                pinyinDay = 'sānshíyī';
+            }
+            return `<ruby><span class="mx-1">${day}</span><rt>${pinyinDay}</rt></ruby> <ruby>日<rt>rì</rt></ruby><span class="text-slate-400 mx-1">/</span><ruby>号<rt>hào</rt></ruby>`;
+        }
+
+        // Convert day of week (1=T2, 6=T7, 7=CN) to ruby
+        function getWeekdayRuby(weekdayNum) {
+            const item = WEEKDAYS_DATA.find(w => w.day === weekdayNum) || WEEKDAYS_DATA[0];
+            if (weekdayNum === 7) {
+                return `<ruby>星期日<rt>Xīngqīrì</rt></ruby> <span class="text-slate-400">/</span> <ruby>星期天<rt>Xīngqītiān</rt></ruby>`;
+            }
+            return `<ruby>${item.zh}<rt>${item.py}</rt></ruby>`;
+        }
+
+        function getVietnameseDateString(item, customYear) {
+            const year = customYear || item.year;
+            const dayOfWeekNum = getCalculatedDayOfWeek(year, item.month, item.day);
+            const weekday = WEEKDAYS_DATA.find(w => w.day === dayOfWeekNum)?.vi || 'Thứ Hai';
+            return `${weekday}, ngày ${item.day} tháng ${item.month} năm ${year}`;
+        }
+
+        /* Teacher Year Adjustment Functions */
+        function changeCustomYear(newYear) {
+            const parsed = parseInt(newYear, 10);
+            if (isNaN(parsed) || parsed < 1900 || parsed > 2100) return;
+            currentCustomYear = parsed;
+            renderActiveFestival();
+        }
+
+        function stepYear(delta) {
+            const current = currentCustomYear || (festivals[activeFestivalIndex]?.year || 2024);
+            changeCustomYear(current + delta);
+        }
+
+        function onYearInputChange(val) {
+            changeCustomYear(val);
+        }
+
+        function resetToFestivalDefaultYear() {
+            if (festivals[activeFestivalIndex]) {
+                currentCustomYear = festivals[activeFestivalIndex].year;
+                renderActiveFestival();
+            }
+        }
+
+        function focusYearInput() {
+            const input = document.getElementById('liveYearInput');
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }
+
+        function renderActiveFestival() {
+            if (!festivals || festivals.length === 0) return;
+            const item = festivals[activeFestivalIndex];
+
+            // If currentCustomYear is not set, initialize with festival default
+            if (!currentCustomYear) {
+                currentCustomYear = item.year || 2024;
+            }
+
+            // Sync Year Controller Input
+            const yearInput = document.getElementById('liveYearInput');
+            if (yearInput) {
+                yearInput.value = currentCustomYear;
+            }
+
+            // 1. Badge & Lunar Info
+            document.getElementById('festivalNameText').innerText = item.nameVi.toUpperCase();
+            document.getElementById('lunarInfo').innerText = `Âm lịch / Đặc điểm: ${item.lunar || 'Lễ lớn trong năm'}`;
+
+            // Calculate exact Day of Week for the chosen custom year
+            const activeDayOfWeek = getCalculatedDayOfWeek(currentCustomYear, item.month, item.day);
+
+            // 2. Full Date Breakdown with Ruby: [Year] 年 [Month] 月 [Day] 日/号, [Weekday]
+            const yearPart = getYearRuby(currentCustomYear);
+            const monthPart = getMonthRuby(item.month);
+            const dayPart = getDayRuby(item.day);
+            const weekdayPart = getWeekdayRuby(activeDayOfWeek);
+
+            const fullRubyHtml = `
+                <div class="flex items-end flex-wrap justify-center gap-2 sm:gap-3">
+                    ${yearPart}
+                    ${monthPart}
+                    ${dayPart}
+                    <span class="text-primary font-bold mx-1">,</span>
+                    ${weekdayPart}
+                </div>
+            `;
+            document.getElementById('fullDateHanziRuby').innerHTML = fullRubyHtml;
+            document.getElementById('fullDateVietnamese').innerText = getVietnameseDateString(item, currentCustomYear);
+
+            // 3. Sentence Pattern with Ruby:
+            const sentenceRubyHtml = `
+                <ruby>今天<rt>Jīntiān</rt></ruby> <ruby>是<rt>shì</rt></ruby> 
+                ${yearPart} ${monthPart} <ruby><span class="mx-1">${item.day}</span><rt>${NUM_PINYIN[item.day > 10 ? (item.day%10) : item.day]?.py || 'hào'}</rt></ruby><ruby>号<rt>hào</rt></ruby>，
+                ${weekdayPart}，
+                <ruby>是<rt>shì</rt></ruby> <ruby>${item.nameZh}<rt>${item.namePy || ''}</rt></ruby>。
+            `;
+            document.getElementById('sentenceHanziRuby').innerHTML = sentenceRubyHtml;
+            document.getElementById('sentenceVietnamese').innerText = `Hôm nay là ${getVietnameseDateString(item, currentCustomYear)}, là ${item.nameVi}.`;
+
+            // 4. Cultural Background & Customs
+            document.getElementById('cultureTitle').innerText = `${item.nameVi} (${item.nameZh} - ${item.namePy || ''})`;
+            document.getElementById('cultureContent').innerHTML = `<p>${item.culture}</p>`;
+
+            // Customs pills
+            const customsContainer = document.getElementById('customsList');
+            customsContainer.innerHTML = '';
+            if (item.customs && item.customs.length > 0) {
+                item.customs.forEach(c => {
+                    const span = document.createElement('span');
+                    span.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-white border border-amber-300 text-slate-800 shadow-2xs';
+                    span.innerHTML = `<i class="fa-solid fa-check text-primary text-[10px] mr-1"></i> ${c}`;
+                    customsContainer.appendChild(span);
+                });
+            }
+
+            applyVisibilityClasses();
+            highlightSelectedFestivalCard();
+        }
+
+        function generateRandomDate() {
+            if (festivals.length <= 1) {
+                renderActiveFestival();
+                return;
+            }
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * festivals.length);
+            } while (newIndex === activeFestivalIndex);
+            
+            activeFestivalIndex = newIndex;
+            // When switching to a new festival, default to that festival's year or current active year
+            currentCustomYear = festivals[activeFestivalIndex].year || 2024;
+            
+            const container = document.getElementById('displayCardContainer');
+            container.classList.add('scale-[0.99]', 'ring-4', 'ring-accent/40');
+            setTimeout(() => {
+                container.classList.remove('scale-[0.99]', 'ring-4', 'ring-accent/40');
+            }, 200);
+
+            renderActiveFestival();
+        }
+
+        function togglePinyin() {
+            isPinyinVisible = !isPinyinVisible;
+            applyVisibilityClasses();
+        }
+
+        function toggleVietnamese() {
+            isVietnameseVisible = !isVietnameseVisible;
+            applyVisibilityClasses();
+        }
+
+        function applyVisibilityClasses() {
+            const container = document.getElementById('displayCardContainer');
+            const pinyinBtn = document.getElementById('togglePinyinBtn');
+            const viBtn = document.getElementById('toggleViBtn');
+
+            if (isPinyinVisible) {
+                container.classList.remove('hide-pinyin');
+                document.body.classList.remove('hide-pinyin');
+                pinyinBtn.classList.add('bg-primary', 'text-white', 'border-primary');
+                pinyinBtn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                document.getElementById('pinyinStateText').innerText = 'BẬT';
+            } else {
+                container.classList.add('hide-pinyin');
+                document.body.classList.add('hide-pinyin');
+                pinyinBtn.classList.remove('bg-primary', 'text-white', 'border-primary');
+                pinyinBtn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                document.getElementById('pinyinStateText').innerText = 'TẮT';
+            }
+
+            if (isVietnameseVisible) {
+                container.classList.remove('hide-vietnamese');
+                document.body.classList.remove('hide-vietnamese');
+                viBtn.classList.add('bg-accent', 'text-primary-dark', 'border-accent-dark');
+                viBtn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                document.getElementById('viStateText').innerText = 'BẬT';
+            } else {
+                container.classList.add('hide-vietnamese');
+                document.body.classList.add('hide-vietnamese');
+                viBtn.classList.remove('bg-accent', 'text-primary-dark', 'border-accent-dark');
+                viBtn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                document.getElementById('viStateText').innerText = 'TẮT';
+            }
+        }
+
+        function populateReferenceGrids() {
+            const monthsContainer = document.getElementById('monthsGrid');
+            monthsContainer.innerHTML = '';
+            MONTHS_DATA.forEach(m => {
+                const btn = document.createElement('button');
+                btn.className = 'flex flex-col items-center p-2 rounded-xl border border-slate-200 hover:border-primary hover:bg-primary-light transition text-center group';
+                btn.onclick = () => {
+                    speakChineseNatural(m.zh);
+                };
+                btn.innerHTML = `
+                    <ruby class="font-chinese font-bold text-sm text-slate-800 group-hover:text-primary">
+                        ${m.zh}
+                        <rt class="text-[10px] font-sans text-primary">${m.py}</rt>
+                    </ruby>
+                    <span class="vietnamese-trans text-[10px] text-slate-500 font-medium mt-1">${m.vi}</span>
+                `;
+                monthsContainer.appendChild(btn);
+            });
+
+            const weekdaysContainer = document.getElementById('weekdaysGrid');
+            weekdaysContainer.innerHTML = '';
+            WEEKDAYS_DATA.forEach(w => {
+                const btn = document.createElement('button');
+                btn.className = 'flex flex-col items-center p-2.5 rounded-xl border border-slate-200 hover:border-primary hover:bg-primary-light transition text-center group';
+                btn.onclick = () => {
+                    speakChineseNatural(w.zh.split('/')[0].trim());
+                };
+                btn.innerHTML = `
+                    <ruby class="font-chinese font-bold text-xs sm:text-sm text-slate-800 group-hover:text-primary">
+                        ${w.zh}
+                        <rt class="text-[10px] font-sans text-primary">${w.py}</rt>
+                    </ruby>
+                    <span class="vietnamese-trans text-[11px] text-slate-600 font-bold mt-1">${w.vi}</span>
+                `;
+                weekdaysContainer.appendChild(btn);
+            });
+        }
+
+        function renderFestivalList() {
+            const grid = document.getElementById('festivalListGrid');
+            grid.innerHTML = '';
+
+            festivals.forEach((f, idx) => {
+                const card = document.createElement('div');
+                card.id = `fest-card-${idx}`;
+                const isActive = idx === activeFestivalIndex;
+                card.className = `p-4 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-3 ${
+                    isActive ? 'border-primary bg-primary-light/60 shadow-md ring-2 ring-primary/20' : 'border-slate-200 hover:border-accent bg-white hover:bg-amber-50/40'
+                }`;
+                
+                card.onclick = () => {
+                    activeFestivalIndex = idx;
+                    currentCustomYear = f.year || 2024;
+                    renderActiveFestival();
+                    window.scrollTo({ top: 120, behavior: 'smooth' });
+                };
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span class="font-bold text-primary font-chinese">${f.nameZh}</span>
+                            <span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-md text-[10px]">${f.day}/${f.month}/${f.year}</span>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-sm mb-1">${f.nameVi}</h4>
+                        <p class="text-xs text-slate-600 line-clamp-2">${f.culture}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                        <span class="text-[11px] font-medium text-slate-500 font-chinese">${f.namePy || ''}</span>
+                        <span class="text-primary font-bold text-xs flex items-center gap-1 group">
+                            Xem bài giảng <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function highlightSelectedFestivalCard() {
+            festivals.forEach((_, idx) => {
+                const el = document.getElementById(`fest-card-${idx}`);
+                if (!el) return;
+                if (idx === activeFestivalIndex) {
+                    el.className = 'p-4 rounded-2xl border-2 border-primary bg-primary-light/60 shadow-md ring-2 ring-primary/20 transition cursor-pointer flex flex-col justify-between gap-3';
+                } else {
+                    el.className = 'p-4 rounded-2xl border-2 border-slate-200 hover:border-accent bg-white hover:bg-amber-50/40 transition cursor-pointer flex flex-col justify-between gap-3';
+                }
+            });
+        }
+
+        function openEditorModal(mode = 'edit') {
+            const modal = document.getElementById('editorModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const editIndexInput = document.getElementById('editIndex');
+            const btnDelete = document.getElementById('btnDeleteDate');
+
+            if (mode === 'new') {
+                modalTitle.innerText = 'Thêm Ngày Lễ Mới';
+                editIndexInput.value = -1;
+                document.getElementById('inputNameVi').value = '';
+                document.getElementById('inputNameZh').value = '';
+                document.getElementById('inputYear').value = new Date().getFullYear();
+                document.getElementById('inputMonth').value = 1;
+                document.getElementById('inputDay').value = 1;
+                document.getElementById('inputDayOfWeek').value = 1;
+                document.getElementById('inputLunar').value = '';
+                document.getElementById('inputCustoms').value = '';
+                document.getElementById('inputCulture').value = '';
+                btnDelete.classList.add('hidden');
+            } else {
+                modalTitle.innerText = 'Chỉnh Sửa Thông Tin Ngày Lễ';
+                const cur = festivals[activeFestivalIndex];
+                editIndexInput.value = activeFestivalIndex;
+                document.getElementById('inputNameVi').value = cur.nameVi || '';
+                document.getElementById('inputNameZh').value = `${cur.nameZh || ''} (${cur.namePy || ''})`;
+                document.getElementById('inputYear').value = cur.year || 2024;
+                document.getElementById('inputMonth').value = cur.month || 1;
+                document.getElementById('inputDay').value = cur.day || 1;
+                document.getElementById('inputDayOfWeek').value = cur.dayOfWeek || 1;
+                document.getElementById('inputLunar').value = cur.lunar || '';
+                document.getElementById('inputCustoms').value = cur.customs ? cur.customs.join(', ') : '';
+                document.getElementById('inputCulture').value = cur.culture || '';
+                btnDelete.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function editCurrentActiveDate() {
+            openEditorModal('edit');
+        }
+
+        function closeEditorModal() {
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        function saveFestivalForm(event) {
+            event.preventDefault();
+            const editIndex = parseInt(document.getElementById('editIndex').value, 10);
+            const rawZh = document.getElementById('inputNameZh').value.trim();
+            
+            let nameZh = rawZh;
+            let namePy = '';
+            const match = rawZh.match(/^([^\(（]+)[\(（]([^\)）]+)[\)）]$/);
+            if (match) {
+                nameZh = match[1].trim();
+                namePy = match[2].trim();
+            }
+
+            const customsArray = document.getElementById('inputCustoms').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            const festivalItem = {
+                nameVi: document.getElementById('inputNameVi').value.trim(),
+                nameZh: nameZh,
+                namePy: namePy,
+                year: parseInt(document.getElementById('inputYear').value, 10) || 2024,
+                month: parseInt(document.getElementById('inputMonth').value, 10) || 1,
+                day: parseInt(document.getElementById('inputDay').value, 10) || 1,
+                dayOfWeek: parseInt(document.getElementById('inputDayOfWeek').value, 10) || 1,
+                lunar: document.getElementById('inputLunar').value.trim(),
+                customs: customsArray,
+                culture: document.getElementById('inputCulture').value.trim()
+            };
+
+            if (editIndex >= 0 && editIndex < festivals.length) {
+                festivals[editIndex] = festivalItem;
+                activeFestivalIndex = editIndex;
+            } else {
+                festivals.unshift(festivalItem);
+                activeFestivalIndex = 0;
+            }
+
+            currentCustomYear = festivalItem.year;
+            localStorage.setItem('han_ngu_so_tam_festivals', JSON.stringify(festivals));
+
+            closeEditorModal();
+            renderFestivalList();
+            renderActiveFestival();
+        }
+
+        function deleteCurrentEditingDate() {
+            const editIndex = parseInt(document.getElementById('editIndex').value, 10);
+            if (editIndex >= 0 && festivals.length > 1) {
+                festivals.splice(editIndex, 1);
+                activeFestivalIndex = Math.max(0, editIndex - 1);
+                currentCustomYear = festivals[activeFestivalIndex]?.year || 2024;
+                localStorage.setItem('han_ngu_so_tam_festivals', JSON.stringify(festivals));
+                closeEditorModal();
+                renderFestivalList();
+                renderActiveFestival();
+            }
+        }
+
+        window.onload = function () {
+            populateReferenceGrids();
+            renderFestivalList();
+            renderActiveFestival();
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+        };
+    </script>
+</body>
+</html>
